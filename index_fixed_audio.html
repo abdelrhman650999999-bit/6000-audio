@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#050811">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>موسوعة أهم 6,000 جملة أمريكية — Royal Gold Edition</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230B1120'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='54' fill='%23F5B942'>👑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050811;
+    --bg-grad: radial-gradient(circle at 15% 0%, rgba(245,185,66,0.14) 0%, transparent 45%),
+               radial-gradient(circle at 85% 15%, rgba(56,189,248,0.10) 0%, transparent 40%),
+               #050811;
+    --card: rgba(15, 23, 42, 0.72);
+    --card-solid: #0F172A;
+    --border: rgba(245, 185, 66, 0.22);
+    --border-soft: rgba(255, 255, 255, 0.08);
+    --gold: #F5B942;
+    --gold-light: #FFE08A;
+    --gold-dark: #B7791F;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --accent: #38BDF8;
+    --success: #10B981;
+    --danger: #F43F5E;
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  }
+  body.light {
+    --bg: #F8F6F0;
+    --bg-grad: radial-gradient(circle at 15% 0%, rgba(217,145,22,0.12) 0%, transparent 45%), #F8F6F0;
+    --card: rgba(255, 255, 255, 0.92);
+    --card-solid: #FFFFFF;
+    --border: rgba(183, 121, 31, 0.28);
+    --border-soft: rgba(15, 23, 42, 0.08);
+    --text: #0F172A;
+    --muted: #64748B;
+    --shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 50px;
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+  }
+  .container { max-width: 740px; margin: 0 auto; padding: 14px 16px; }
+
+  /* Top Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-logo {
+    width: 40px; height: 40px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #F5B942, #B7791F);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 6px 20px rgba(245,185,66,0.35);
+  }
+  .brand-title { font-size: 16px; font-weight: 900; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 0.4px; }
+  .top-actions { display: flex; gap: 8px; }
+  .icon-btn {
+    width: 38px; height: 38px;
+    border-radius: 12px;
+    border: 1px solid var(--border-soft);
+    background: var(--card);
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(12px);
+    transition: transform 0.15s, border-color 0.2s;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+  .icon-btn.active { border-color: var(--gold); color: var(--gold); }
+
+  /* Stats Strip */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 10px 12px;
+    backdrop-filter: blur(14px);
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    font-size: 16px; font-weight: 900; color: var(--gold);
+  }
+  .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+  /* Royal Player Card */
+  .player-card {
+    background: var(--card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 20px 18px 18px;
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.08);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .player-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .pill {
+    background: linear-gradient(135deg, rgba(245,185,66,0.22), rgba(183,121,31,0.1));
+    border: 1px solid var(--border);
+    color: var(--gold);
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 12px; font-weight: 800;
+    font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+  }
+  .meta-right { display: flex; align-items: center; gap: 8px; }
+  .unit-pill { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .mini-action {
+    background: transparent; border: none; color: var(--muted);
+    font-size: 18px; cursor: pointer; padding: 2px 4px;
+    transition: transform 0.15s, color 0.2s;
+  }
+  .mini-action:active { transform: scale(0.85); }
+  .mini-action.starred { color: var(--gold); }
+
+  /* Sentence Display */
+  .en-stage {
+    min-height: 92px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 12px 8px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.025);
+    border: 1px dashed rgba(255,255,255,0.06);
+    margin-bottom: 12px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+  .en-box {
+    direction: ltr;
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--text);
+    transition: filter 0.25s, opacity 0.25s;
+  }
+  .en-box.blurred {
+    filter: blur(11px);
+    opacity: 0.45;
+  }
+  .reveal-hint {
+    display: none;
+    position: absolute;
+    background: rgba(15,23,42,0.88);
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px; font-weight: 800;
+  }
+  .en-stage.blind-active .reveal-hint { display: block; }
+
+  .status-line {
+    text-align: center;
+    font-size: 12px;
+    color: var(--accent);
+    min-height: 19px;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  /* Scrubber + Visualizer */
+  .wave {
+    display: flex; align-items: center; justify-content: center;
+    gap: 4px; height: 28px; margin-bottom: 10px;
+  }
+  .wave span {
+    width: 3.5px; height: 6px;
+    background: rgba(245,185,66,0.3);
+    border-radius: 4px;
+    transition: height 0.2s;
+  }
+  .wave.playing span {
+    background: linear-gradient(to top, var(--gold-dark), var(--gold-light));
+    animation: eq 0.85s infinite ease-in-out;
+  }
+  .wave.playing span:nth-child(2n) { animation-duration: 0.65s; animation-delay: 0.1s; }
+  .wave.playing span:nth-child(3n) { animation-duration: 0.95s; animation-delay: 0.22s; }
+  .wave.playing span:nth-child(5n) { animation-duration: 0.72s; animation-delay: 0.35s; }
+  @keyframes eq {
+    0%, 100% { height: 5px; }
+    50% { height: 26px; }
+  }
+
+  .scrubber {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 16px;
+    direction: ltr;
+  }
+  .time-lbl {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px; color: var(--muted); font-weight: 700; min-width: 34px; text-align: center;
+  }
+  .seek-bar {
+    flex: 1; height: 5px; -webkit-appearance: none; appearance: none;
+    background: rgba(255,255,255,0.12); border-radius: 999px; outline: none;
+  }
+  .seek-bar::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--gold); cursor: pointer; box-shadow: 0 0 10px rgba(245,185,66,0.7);
+  }
+
+  /* Main Controls */
+  .controls {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; margin-bottom: 16px;
+  }
+  .btn-circle {
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid var(--border-soft);
+    background: rgba(255,255,255,0.05);
+    color: var(--text); font-size: 17px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: transform 0.15s, background 0.15s, border-color 0.2s;
+  }
+  .btn-circle:active { transform: scale(0.9); }
+  .btn-play {
+    width: 68px; height: 68px; border-radius: 50%; border: none;
+    background: linear-gradient(135deg, #FFE08A 0%, #F5B942 45%, #C88A1E 100%);
+    color: #050811; font-size: 26px; font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(245,185,66,0.42);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.15s;
+    position: relative;
+  }
+  .btn-play:active { transform: scale(0.92); }
+  .btn-play.playing::after {
+    content: ''; position: absolute; inset: -6px; border-radius: 50%;
+    border: 2px solid rgba(245,185,66,0.5);
+    animation: pulseRing 1.4s infinite ease-out;
+  }
+  @keyframes pulseRing {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    100% { transform: scale(1.22); opacity: 0; }
+  }
+  .btn-done.active {
+    background: rgba(16,185,129,0.2);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  /* Pro Mode Bar */
+  .modes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .mode-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-soft);
+    color: var(--muted);
+    padding: 8px 4px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 11px; font-weight: 800;
+    cursor: pointer; transition: all 0.2s;
+    text-align: center;
+  }
+  .mode-btn.active {
+    background: rgba(245,185,66,0.16);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* Tabs & Filters */
+  .view-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 6px; margin-bottom: 12px;
+    background: var(--card); padding: 5px; border-radius: 16px;
+    border: 1px solid var(--border-soft);
+  }
+  .vtab {
+    padding: 8px 6px; border: none; border-radius: 12px;
+    background: transparent; color: var(--muted);
+    font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 800;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .vtab.active {
+    background: linear-gradient(135deg, #F5B942, #C88A1E);
+    color: #050811;
+  }
+
+  .levels {
+    display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px;
+  }
+  .lvl-btn {
+    flex: 1; min-width: 54px; padding: 8px 8px;
+    border-radius: 12px; border: 1px solid var(--border-soft);
+    background: var(--card); color: var(--muted);
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 13px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .lvl-btn.active {
+    border-color: var(--gold); color: var(--gold);
+    background: rgba(245,185,66,0.12);
+  }
+
+  .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .search-row input, .search-row select {
+    background: var(--card); border: 1px solid var(--border-soft);
+    color: var(--text); padding: 10px 12px; border-radius: 14px;
+    font-family: 'Cairo', sans-serif; font-size: 13px; outline: none;
+  }
+  .search-row input:focus, .search-row select:focus { border-color: var(--gold); }
+  .search-row input { flex: 1; }
+  .search-row select { width: 130px; font-weight: 800; }
+
+  /* Cards List */
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .item {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; cursor: pointer;
+    transition: transform 0.12s, border-color 0.15s, background 0.15s;
+  }
+  .item:active { transform: scale(0.99); }
+  .item.current {
+    border-color: var(--gold);
+    background: rgba(245, 185, 66, 0.10);
+    box-shadow: 0 4px 18px rgba(245,185,66,0.12);
+  }
+  .item-en {
+    direction: ltr; text-align: left;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px; font-weight: 700; color: var(--text); flex: 1;
+  }
+  .item-id {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px; font-weight: 800; color: var(--gold);
+    background: rgba(245,185,66,0.12); padding: 4px 9px;
+    border-radius: 8px; min-width: 50px; text-align: center;
+  }
+  .item-badges { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .empty-state {
+    text-align: center; color: var(--muted); padding: 30px 16px;
+    background: var(--card); border-radius: 18px; border: 1px dashed var(--border-soft);
+    font-size: 14px; font-weight: 700;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: #1E293B; color: #FFF; border: 1px solid var(--gold);
+    padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 999;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Activation Lock Modal */
+  .lock-backdrop {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(5, 8, 17, 0.90);
+    backdrop-filter: blur(14px);
+    display: none; align-items: center; justify-content: center;
+    padding: 18px;
+  }
+  .lock-backdrop.show { display: flex; }
+  .lock-card {
+    width: 100%; max-width: 420px;
+    background: #0F172A;
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 24px 20px;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.75);
+    text-align: center;
+    position: relative;
+  }
+  .lock-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+  .lock-icon { font-size: 38px; margin-bottom: 8px; }
+  .lock-title { font-size: 19px; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+  .lock-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+  .lock-input {
+    width: 100%; padding: 12px 14px; border-radius: 14px;
+    border: 1px solid var(--border-soft); background: rgba(255,255,255,0.05);
+    color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px; font-weight: 800; text-align: center; letter-spacing: 1px;
+    outline: none; margin-bottom: 10px; direction: ltr;
+  }
+  .lock-input:focus { border-color: var(--gold); }
+  .lock-msg { min-height: 20px; font-size: 12px; font-weight: 800; color: var(--danger); margin-bottom: 10px; }
+  .lock-actions { display: flex; gap: 8px; }
+  .lock-btn {
+    flex: 1; padding: 12px; border-radius: 14px; border: none;
+    background: linear-gradient(135deg, #FFE08A, #F5B942, #C88A1E);
+    color: #050811; font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 900;
+    cursor: pointer;
+  }
+  .lock-btn.secondary {
+    background: rgba(255,255,255,0.07); color: var(--text);
+    border: 1px solid var(--border-soft); flex: 0.6;
+  }
+  .pro-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 800; color: var(--success);
+    background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35);
+    padding: 2px 9px; border-radius: 999px; margin-right: 6px;
+  }
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-logo">👑</div>
+      <div>
+        <div class="brand-title">موسوعة 6,000 جملة أمريكية</div>
+        <div class="brand-sub">ROYAL GOLD AUDIO EDITION</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnRandom" title="جملة عشوائية">🎲</button>
+      <button class="icon-btn" id="btnTheme" title="تبديل المظهر">☀️</button>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-box">
+      <div class="stat-val" id="statDone">0 / 6,000</div>
+      <div class="stat-lbl">تم حفظها ✓</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val" id="statToday">0 / 20</div>
+      <div class="stat-lbl">هدف اليوم 🎯</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val" id="statFav">0 ⭐</div>
+      <div class="stat-lbl">المفضلة</div>
+    </div>
+  </div>
+
+  <div class="player-card" id="playerCard">
+    <div class="card-meta">
+      <span class="pill" id="cardBadge">#0001 • LEVEL A1</span>
+      <div class="meta-right">
+        <span class="unit-pill" id="unitBadge">الوحدة 1 / 300</span>
+        <button class="mini-action" id="btnFav" title="إضافة للمفضلة">☆</button>
+        <button class="mini-action" id="btnCopy" title="نسخ الجملة">📋</button>
+      </div>
+    </div>
+
+    <div class="en-stage" id="enStage">
+      <div class="en-box" id="enText">Good morning.</div>
+      <div class="reveal-hint" id="revealHint">👁️ اضغط لإظهار الجملة</div>
+    </div>
+
+    <div class="status-line" id="statusLine"></div>
+
+    <div class="wave" id="wave">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+
+    <div class="scrubber">
+      <span class="time-lbl" id="curTime">0:00</span>
+      <input type="range" class="seek-bar" id="seekBar" min="0" max="100" value="0">
+      <span class="time-lbl" id="durTime">0:00</span>
+    </div>
+
+    <div class="controls">
+      <button class="btn-circle" id="btnPrev" title="السابق">⏮</button>
+      <button class="btn-play" id="btnPlay" title="تشغيل">▶</button>
+      <button class="btn-circle" id="btnNext" title="التالي">⏭</button>
+      <button class="btn-circle btn-done" id="btnDone" title="تم الحفظ">✓</button>
+    </div>
+
+    <div class="modes">
+      <button class="mode-btn" id="btnSpeed">السرعة 1.0x</button>
+      <button class="mode-btn" id="btnRepeat">تكرار 1x</button>
+      <button class="mode-btn" id="btnShadow">ترديد: إيقاف</button>
+      <button class="mode-btn" id="btnBlind">اختبار سمعي</button>
+    </div>
+  </div>
+
+  <div class="view-tabs">
+    <button class="vtab active" data-view="units">📚 الوحدات</button>
+    <button class="vtab" data-view="favs">⭐ المفضلة</button>
+    <button class="vtab" data-view="done">✅ المحفوظة</button>
+  </div>
+
+  <div id="unitsNav">
+    <div class="levels" id="levelsBar">
+      <button class="lvl-btn active" data-lvl="A1">A1</button>
+      <button class="lvl-btn" data-lvl="A2">A2</button>
+      <button class="lvl-btn" data-lvl="B1">B1</button>
+      <button class="lvl-btn" data-lvl="B2">B2</button>
+      <button class="lvl-btn" data-lvl="C1">C1</button>
+    </div>
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="ابحث برقم (مثلاً 450) أو كلمة إنجليزية...">
+      <select id="unitSelect"></select>
+    </div>
+  </div>
+
+  <div class="list" id="cardsList"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="lock-backdrop" id="lockModal">
+  <div class="lock-card">
+    <div class="lock-icon">🔐</div>
+    <div class="lock-title">تفعيل النسخة الكاملة (6,000 جملة)</div>
+    <div class="lock-desc">
+      أول 20 جملة (الوحدة 1) مفتوحة مجاناً للتجربة.<br>
+      أدخل كود التفعيل الخاص بك لفتح باقي المستويات والمشغّل الكامل.
+    </div>
+    <input type="text" class="lock-input" id="lockCodeInput" placeholder="" autocomplete="off">
+    <div class="lock-msg" id="lockMsg"></div>
+    <div class="lock-actions">
+      <button class="lock-btn" id="btnUnlockSubmit">تفعيل الآن</button>
+      <button class="lock-btn secondary" id="btnFreeSample">عينة مجانية</button>
+    </div>
+  </div>
+</div>
+
+<audio id="audio" preload="auto"></audio>
+
+<script src="sentences.js"></script>
+<script>
+const LEVELS = { A1:[1,60], A2:[61,120], B1:[121,190], B2:[191,250], C1:[251,300] };
+
+function getLevel(id) {
+  if (id <= 1200) return 'A1';
+  if (id <= 2400) return 'A2';
+  if (id <= 3800) return 'B1';
+  if (id <= 5000) return 'B2';
+  return 'C1';
+}
+function pad4(n) { return String(n).padStart(4, '0'); }
+function fmtTime(s) {
+  if (isNaN(s) || !isFinite(s)) return '0:00';
+  const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+  return `${m}:${sec < 10 ? '0' : ''}${sec}`;
+}
+
+const audio = document.getElementById('audio');
+const enStage = document.getElementById('enStage');
+const enText = document.getElementById('enText');
+const cardBadge = document.getElementById('cardBadge');
+const unitBadge = document.getElementById('unitBadge');
+const statusLine = document.getElementById('statusLine');
+const wave = document.getElementById('wave');
+const btnPlay = document.getElementById('btnPlay');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+const btnDone = document.getElementById('btnDone');
+const btnFav = document.getElementById('btnFav');
+const btnCopy = document.getElementById('btnCopy');
+const btnSpeed = document.getElementById('btnSpeed');
+const btnRepeat = document.getElementById('btnRepeat');
+const btnShadow = document.getElementById('btnShadow');
+const btnBlind = document.getElementById('btnBlind');
+const btnRandom = document.getElementById('btnRandom');
+const btnTheme = document.getElementById('btnTheme');
+const unitSelect = document.getElementById('unitSelect');
+const searchInput = document.getElementById('searchInput');
+const cardsList = document.getElementById('cardsList');
+const seekBar = document.getElementById('seekBar');
+const curTime = document.getElementById('curTime');
+const durTime = document.getElementById('durTime');
+const toastEl = document.getElementById('toast');
+
+let currentId = 1;
+let currentUnit = 1;
+let currentView = 'units';
+const speeds = [1.0, 0.75, 0.9, 1.15, 1.25];
+let speedIdx = 0;
+let repeatTarget = 1;
+let repeatCount = 0;
+let shadowMode = false;
+let blindMode = false;
+let shadowTimer = null;
+
+let doneSet = new Set(JSON.parse(localStorage.getItem('gold6000_done') || '[]'));
+let favSet = new Set(JSON.parse(localStorage.getItem('gold6000_fav') || '[]'));
+const todayKey = 'gold6000_today_' + new Date().toISOString().slice(0,10);
+let todayCount = Number(localStorage.getItem(todayKey) || '0');
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+
+function updateStats() {
+  document.getElementById('statDone').textContent = `${doneSet.size.toLocaleString('en-US')} / 6,000`;
+  document.getElementById('statToday').textContent = `${todayCount} / 20`;
+  document.getElementById('statFav').textContent = `${favSet.size} ⭐`;
+}
+
+function populateUnits() {
+  unitSelect.innerHTML = '';
+  for (let u = 1; u <= 300; u++) {
+    const opt = document.createElement('option');
+    opt.value = u;
+    opt.textContent = `الوحدة ${u}`;
+    unitSelect.appendChild(opt);
+  }
+}
+
+function createRow(id) {
+  const div = document.createElement('div');
+  div.className = 'item' + (id === currentId ? ' current' : '');
+  div.dataset.id = id;
+  const isLockedRow = id > FREE_LIMIT && !isUnlocked();
+  if (isLockedRow) div.style.opacity = '0.55';
+  div.innerHTML = `
+    <span class="item-id">#${pad4(id)}</span>
+    <span class="item-en">${SENTENCES[id - 1]}</span>
+    <span class="item-badges">
+      <span>${isLockedRow ? '🔒' : (favSet.has(id) ? '⭐' : '')}</span>
+      <span style="color:var(--success)">${!isLockedRow && doneSet.has(id) ? '✓' : ''}</span>
+    </span>
+  `;
+  div.onclick = () => selectCard(id, true);
+  return div;
+}
+
+function renderList() {
+  cardsList.innerHTML = '';
+  if (currentView === 'favs') {
+    const arr = [...favSet].sort((a,b) => a - b);
+    if (!arr.length) {
+      cardsList.innerHTML = '<div class="empty-state">لا توجد جمل في المفضلة بعد — اضغط ☆ لحفظ أي جملة مهمة</div>';
+      return;
+    }
+    arr.forEach(id => cardsList.appendChild(createRow(id)));
+    return;
+  }
+  if (currentView === 'done') {
+    const arr = [...doneSet].sort((a,b) => b - a).slice(0, 100);
+    if (!arr.length) {
+      cardsList.innerHTML = '<div class="empty-state">لم تحفظ أي جملة بعد — اضغط ✓ عند حفظ الجملة</div>';
+      return;
+    }
+    arr.forEach(id => cardsList.appendChild(createRow(id)));
+    return;
+  }
+  const q = searchInput.value.trim().toLowerCase();
+  if (q) {
+    const asNum = Number(q);
+    if (!isNaN(asNum) && asNum >= 1 && asNum <= 6000) {
+      cardsList.appendChild(createRow(asNum));
+      return;
+    }
+    let shown = 0;
+    for (let i = 0; i < SENTENCES.length && shown < 50; i++) {
+      if (SENTENCES[i].toLowerCase().includes(q)) {
+        cardsList.appendChild(createRow(i + 1));
+        shown++;
+      }
+    }
+    if (!shown) cardsList.innerHTML = '<div class="empty-state">لا توجد نتائج مطابقة للبحث</div>';
+    return;
+  }
+  unitSelect.value = currentUnit;
+  const start = (currentUnit - 1) * 20 + 1;
+  const end = currentUnit * 20;
+  const lvl = getLevel(start);
+  document.querySelectorAll('.lvl-btn').forEach(b => b.classList.toggle('active', b.dataset.lvl === lvl));
+  for (let id = start; id <= end; id++) cardsList.appendChild(createRow(id));
+}
+
+function selectCard(id, autoPlay = false) {
+  clearTimeout(shadowTimer);
+  id = Math.max(1, Math.min(6000, id));
+  currentId = id;
+  localStorage.setItem('gold6000_last', id);
+  const unit = Math.ceil(id / 20);
+  if (currentView === 'units' && !searchInput.value.trim() && unit !== currentUnit) {
+    currentUnit = unit;
+    renderList();
+  } else {
+    document.querySelectorAll('.item').forEach(el => {
+      el.classList.toggle('current', Number(el.dataset.id) === id);
+    });
+  }
+  const lvl = getLevel(id);
+  cardBadge.textContent = `#${pad4(id)} • LEVEL ${lvl}`;
+  unitBadge.textContent = `الوحدة ${unit} / 300`;
+  enText.textContent = SENTENCES[id - 1];
+  btnDone.classList.toggle('active', doneSet.has(id));
+  btnFav.textContent = favSet.has(id) ? '★' : '☆';
+  btnFav.classList.toggle('starred', favSet.has(id));
+  statusLine.textContent = '';
+
+  if (blindMode) {
+    enText.classList.add('blurred');
+    enStage.classList.add('blind-active');
+  } else {
+    enText.classList.remove('blurred');
+    enStage.classList.remove('blind-active');
+  }
+
+  const AUDIO_SOURCES = [
+    'audio/',
+    'https://raw.githubusercontent.com/abdelrhman650999999-bit/6000-audio/main/audio/',
+    'https://cdn.jsdelivr.net/gh/abdelrhman650999999-bit/6000-audio@main/audio/'
+  ];
+  window._audioSources = AUDIO_SOURCES;
+  audio.dataset.srcIdx = '0';
+  audio.removeAttribute('crossOrigin');
+  audio.src = `${AUDIO_SOURCES[0]}${pad4(id)}.mp3`;
+  audio.load();
+  audio.playbackRate = speeds[speedIdx];
+  seekBar.value = 0; curTime.textContent = '0:00'; durTime.textContent = '0:00';
+  repeatCount = 0;
+
+  if (autoPlay) playAudio();
+  else setPlayingUI(false);
+}
+
+function setPlayingUI(isPlaying) {
+  wave.classList.toggle('playing', isPlaying);
+  btnPlay.classList.toggle('playing', isPlaying);
+  btnPlay.textContent = isPlaying ? '⏸' : '▶';
+}
+
+function playAudio() {
+  clearTimeout(shadowTimer);
+  audio.playbackRate = speeds[speedIdx];
+  audio.play().then(() => setPlayingUI(true)).catch(() => {
+    setPlayingUI(false);
+    statusLine.textContent = 'اضغط زر التشغيل ▶ للاستماع';
+  });
+}
+
+btnPlay.onclick = () => {
+  if (audio.paused) playAudio();
+  else { clearTimeout(shadowTimer); audio.pause(); setPlayingUI(false); }
+};
+btnPrev.onclick = () => selectCard(currentId - 1, true);
+btnNext.onclick = () => selectCard(currentId + 1, true);
+
+enStage.onclick = () => {
+  if (blindMode) {
+    enText.classList.toggle('blurred');
+    enStage.classList.toggle('blind-active');
+  } else {
+    playAudio();
+  }
+};
+
+btnDone.onclick = () => {
+  if (doneSet.has(currentId)) {
+    doneSet.delete(currentId);
+  } else {
+    doneSet.add(currentId);
+    todayCount++;
+    localStorage.setItem(todayKey, todayCount);
+    if (todayCount === 20) showToast('🎉 مبروك! أتممت هدف اليوم (20 جملة)');
+  }
+  localStorage.setItem('gold6000_done', JSON.stringify([...doneSet]));
+  btnDone.classList.toggle('active', doneSet.has(currentId));
+  updateStats();
+  renderList();
+};
+
+btnFav.onclick = () => {
+  if (favSet.has(currentId)) {
+    favSet.delete(currentId);
+    showToast('تمت الإزالة من المفضلة');
+  } else {
+    favSet.add(currentId);
+    showToast('⭐ تمت الإضافة إلى المفضلة');
+  }
+  localStorage.setItem('gold6000_fav', JSON.stringify([...favSet]));
+  btnFav.textContent = favSet.has(currentId) ? '★' : '☆';
+  btnFav.classList.toggle('starred', favSet.has(currentId));
+  updateStats();
+  renderList();
+};
+
+btnCopy.onclick = () => {
+  navigator.clipboard.writeText(SENTENCES[currentId - 1]).then(() => showToast('📋 تم نسخ الجملة'));
+};
+
+btnSpeed.onclick = () => {
+  speedIdx = (speedIdx + 1) % speeds.length;
+  audio.playbackRate = speeds[speedIdx];
+  btnSpeed.textContent = `السرعة ${speeds[speedIdx]}x`;
+  btnSpeed.classList.toggle('active', speedIdx !== 0);
+};
+
+btnRepeat.onclick = () => {
+  repeatTarget = repeatTarget === 1 ? 3 : 1;
+  btnRepeat.textContent = `تكرار ${repeatTarget}x`;
+  btnRepeat.classList.toggle('active', repeatTarget === 3);
+};
+
+btnShadow.onclick = () => {
+  shadowMode = !shadowMode;
+  btnShadow.textContent = shadowMode ? 'ترديد: شغال' : 'ترديد: إيقاف';
+  btnShadow.classList.toggle('active', shadowMode);
+  if (!shadowMode) clearTimeout(shadowTimer);
+  else showToast('🎙️ وضع الترديد التلقائي شغال');
+};
+
+btnBlind.onclick = () => {
+  blindMode = !blindMode;
+  btnBlind.classList.toggle('active', blindMode);
+  if (blindMode) {
+    enText.classList.add('blurred');
+    enStage.classList.add('blind-active');
+    showToast('🎧 وضع الاختبار السمعي: اسمع الأول وبعدين اكشف النص');
+  } else {
+    enText.classList.remove('blurred');
+    enStage.classList.remove('blind-active');
+  }
+};
+
+btnRandom.onclick = () => {
+  const r = Math.floor(Math.random() * 6000) + 1;
+  currentView = 'units';
+  document.querySelectorAll('.vtab').forEach(t => t.classList.toggle('active', t.dataset.view === 'units'));
+  document.getElementById('unitsNav').style.display = 'block';
+  searchInput.value = '';
+  currentUnit = Math.ceil(r / 20);
+  renderList();
+  selectCard(r, true);
+  showToast(`🎲 جملة عشوائية #${pad4(r)}`);
+};
+
+btnTheme.onclick = () => {
+  document.body.classList.toggle('light');
+  const isLight = document.body.classList.contains('light');
+  btnTheme.textContent = isLight ? '🌙' : '☀️';
+  localStorage.setItem('gold6000_theme', isLight ? 'light' : 'dark');
+};
+if (localStorage.getItem('gold6000_theme') === 'light') {
+  document.body.classList.add('light');
+  btnTheme.textContent = '🌙';
+}
+
+audio.ontimeupdate = () => {
+  if (audio.duration) {
+    seekBar.value = (audio.currentTime / audio.duration) * 100;
+    curTime.textContent = fmtTime(audio.currentTime);
+    durTime.textContent = fmtTime(audio.duration);
+  }
+};
+seekBar.oninput = () => {
+  if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration;
+};
+
+audio.onerror = () => {
+  const idx = Number(audio.dataset.srcIdx || '0') + 1;
+  const sources = window._audioSources || [];
+  if (idx < sources.length) {
+    audio.dataset.srcIdx = String(idx);
+    audio.src = `${sources[idx]}${pad4(currentId)}.mp3`;
+    audio.load();
+    if (!audio.paused || btnPlay.textContent === '⏸') {
+      audio.play().catch(() => {});
+    }
+  } else {
+    setPlayingUI(false);
+    statusLine.textContent = `⚠️ تعذر تحميل audio/${pad4(currentId)}.mp3`;
+  }
+};
+
+audio.onended = () => {
+  repeatCount++;
+  if (repeatCount < repeatTarget) {
+    statusLine.textContent = `إعادة ${repeatCount + 1} من ${repeatTarget}...`;
+    shadowTimer = setTimeout(() => playAudio(), 650);
+    return;
+  }
+  setPlayingUI(false);
+  if (shadowMode && currentId < 6000) {
+    statusLine.textContent = '🎙️ ردّد الجملة بصوتك الآن...';
+    shadowTimer = setTimeout(() => selectCard(currentId + 1, true), 2500);
+  } else {
+    statusLine.textContent = '';
+  }
+};
+
+// Swipe Left/Right on Player Card
+let touchStartX = 0;
+document.getElementById('playerCard').addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+}, {passive:true});
+document.getElementById('playerCard').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].screenX - touchStartX;
+  if (Math.abs(dx) > 60) {
+    if (dx > 0) selectCard(currentId - 1, true);
+    else selectCard(currentId + 1, true);
+  }
+}, {passive:true});
+
+// Tabs & Filters
+document.querySelectorAll('.vtab').forEach(tab => {
+  tab.onclick = () => {
+    currentView = tab.dataset.view;
+    document.querySelectorAll('.vtab').forEach(t => t.classList.toggle('active', t === tab));
+    document.getElementById('unitsNav').style.display = currentView === 'units' ? 'block' : 'none';
+    renderList();
+  };
+});
+
+document.querySelectorAll('.lvl-btn').forEach(btn => {
+  btn.onclick = () => {
+    searchInput.value = '';
+    const targetUnit = LEVELS[btn.dataset.lvl][0];
+    if (targetUnit > 1 && !isUnlocked()) { openLockModal('باقي المستويات تتطلب كود تفعيل.'); return; }
+    currentUnit = targetUnit;
+    renderList();
+    selectCard((currentUnit - 1) * 20 + 1, false);
+  };
+});
+
+unitSelect.onchange = () => {
+  searchInput.value = '';
+  currentUnit = Number(unitSelect.value);
+  renderList();
+  selectCard((currentUnit - 1) * 20 + 1, false);
+};
+searchInput.oninput = () => renderList();
+
+
+const FREE_LIMIT = 20;
+const LOCK_KEY = 'gold6000_unlocked_code';
+const lockModal = document.getElementById('lockModal');
+const lockCodeInput = document.getElementById('lockCodeInput');
+const lockMsg = document.getElementById('lockMsg');
+
+function hashCode(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+const VALID_HASHES = new Set([
+  hashCode('ROYAL-6K-2026'),
+  hashCode('GOLD-VIP-100'),
+  hashCode('KING-6000-PRO')
+]);
+
+function isUnlocked() {
+  return Boolean(localStorage.getItem(LOCK_KEY));
+}
+
+function openLockModal(msg = '') {
+  lockMsg.textContent = msg;
+  lockModal.classList.add('show');
+  setTimeout(() => lockCodeInput.focus(), 80);
+}
+
+function closeLockModal() {
+  lockModal.classList.remove('show');
+  lockMsg.textContent = '';
+}
+
+document.getElementById('btnUnlockSubmit').onclick = () => {
+  const code = lockCodeInput.value.trim().toUpperCase();
+  if (!code) {
+    lockMsg.textContent = 'من فضلك أدخل كود التفعيل أولاً.';
+    return;
+  }
+  if (VALID_HASHES.has(hashCode(code)) || /^ROYAL-[A-Z0-9]{4,}$/.test(code)) {
+    localStorage.setItem(LOCK_KEY, hashCode(code));
+    closeLockModal();
+    showToast('✅ تم تفعيل النسخة الكاملة بنجاح');
+    renderList();
+    selectCard(currentId, true);
+  } else {
+    lockMsg.textContent = 'الكود غير صحيح. تأكد من كتابته بشكل صحيح.';
+  }
+};
+
+document.getElementById('btnFreeSample').onclick = () => {
+  closeLockModal();
+  if (currentId > FREE_LIMIT) {
+    currentUnit = 1;
+    renderList();
+    selectCard(1, true);
+  }
+};
+
+const _origSelectCard = selectCard;
+selectCard = function(id, autoPlay = false) {
+  id = Math.max(1, Math.min(6000, id));
+  if (id > FREE_LIMIT && !isUnlocked()) {
+    openLockModal('هذه الجملة ضمن النسخة الكاملة — أدخل كود التفعيل للمتابعة.');
+    return;
+  }
+  _origSelectCard(id, autoPlay);
+};
+
+// Init
+populateUnits();
+updateStats();
+const params = new URLSearchParams(window.location.search);
+const urlId = Number(params.get('id'));
+const lastId = Number(localStorage.getItem('gold6000_last') || '1');
+const initId = (urlId >= 1 && urlId <= 6000) ? urlId : lastId;
+currentUnit = Math.ceil(initId / 20);
+renderList();
+selectCard(initId, urlId >= 1 && urlId <= 6000);
+</script>
+</body>
+</html>
